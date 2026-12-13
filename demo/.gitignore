@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+test-results/
+playwright-report/
+playwright/.cache/
+coverage/
+screenshots/
+*.tsbuildinfo
+.vercel/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
