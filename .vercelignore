@@ -1,0 +1,13 @@
+# Never upload local build, test, dependency, or Vercel state
+demo/.next
+demo/node_modules
+demo/out
+demo/test-results
+demo/screenshots
+demo/.vercel
+demo/.env.local
+demo/tsconfig.tsbuildinfo
+
+# Internal-only documents retained locally
+docs/DEPENDENCY-UPGRADE-PROPOSAL.md
+docs/SECURITY-RESIDUAL-RISK.md
