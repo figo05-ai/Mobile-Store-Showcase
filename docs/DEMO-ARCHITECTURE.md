@@ -164,7 +164,6 @@ All names, phone numbers, identifiers, and amounts are fictional. No production 
 
 ```js
 output: 'export',
-distDir: 'out',
 images: { unoptimized: true },
 trailingSlash: true,
 ```
