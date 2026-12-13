@@ -10,6 +10,9 @@ This matrix separates what the **interactive demo** actually does from what belo
 - **Simulated** — a visual or client-side imitation; not a real integration.
 - **Not implemented** — absent from the demo.
 
+For engineering purposes, **Demonstrated = implemented**, **Partially demonstrated = partial**,
+**Simulated = simulated**, and **Documented only = not implemented in the demo**.
+
 ---
 
 ## Point of Sale and Sales
@@ -23,6 +26,7 @@ This matrix separates what the **interactive demo** actually does from what belo
 | Manager approval for remove/clear | **Simulated** | Client-side PIN dialog; demo PIN, not a security control |
 | Cash/card/split payment | **Demonstrated** | Checkout modal validates covered amount and calculates change |
 | Invoice creation | **Partially demonstrated** | Checkout creates an invoice number and receipt preview; no invoice-management screen |
+| VAT calculation | **Simulated** | Prices are displayed as VAT-inclusive; `tax_amount` is stored as `0` and no separate tax engine exists |
 | Sales returns | **Documented only** | Commercial product capability; absent from demo |
 | Refunds | **Not implemented** | Sale type has a `refunded` status but no refund workflow |
 | Payments via real gateway | **Not implemented** | No payment provider or network call |
@@ -34,7 +38,8 @@ This matrix separates what the **interactive demo** actually does from what belo
 | Product catalogue | **Demonstrated** | `/inventory` product tab |
 | Branch stock display | **Demonstrated** | Seeded branch stock and low-stock filter |
 | Serialized IMEI ledger | **Demonstrated** | IMEI tab and product serial modal |
-| IMEI registration | **Demonstrated** | Adds a synthetic serial to local state |
+| IMEI registration | **Demonstrated** | Adds a synthetic serial and increments branch stock |
+| Duplicate IMEI prevention | **Not implemented** | `registerNewImei` accepts a caller-provided serial without a uniqueness check |
 | Warranty lookup | **Demonstrated** | Active/expired sample lookup |
 | Product CRUD | **Not implemented** | Catalogue is read-only in demo |
 | Stock transfers | **Documented only** | Commercial capability; absent from demo |
@@ -47,7 +52,7 @@ This matrix separates what the **interactive demo** actually does from what belo
 | Capability | Status | Evidence / boundary |
 | --- | --- | --- |
 | Repair intake | **Demonstrated** | New ticket form with synthetic customer/device data |
-| Five-stage lifecycle | **Demonstrated** | Received → diagnosed → in progress → ready → delivered |
+| Repair status workflow | **Partially demonstrated** | UI path: received → in progress → ready for delivery → delivered, plus cancellation. `diagnosed` exists in the type but has no UI transition or filter |
 | Cancellation and parts restitution | **Demonstrated** | `updateRepairStatus` restores allocated stock |
 | Spare-part allocation | **Demonstrated** | Deducts stock and recalculates cost |
 | Diagnostic sticker | **Simulated** | Browser print preview; CSS barcode stripes |
@@ -78,7 +83,7 @@ This matrix separates what the **interactive demo** actually does from what belo
 
 | Capability | Status | Evidence / boundary |
 | --- | --- | --- |
-| Branch switch | **Partially demonstrated** | Two seeded branches; no branch CRUD |
+| Branch switch | **Partially demonstrated** | Two seeded branches; no branch CRUD, and the cart is not reset on branch change |
 | Branch-level stock data | **Partially demonstrated** | Seeded stock per branch |
 | Real authentication | **Not implemented** | No login, session, or password verification |
 | Role-based authorization | **Not implemented** | Cashier/manager selector changes UI behavior only |

@@ -27,7 +27,7 @@ It is not:
 | `/` | Dashboard | Branch sales, average basket, open repairs, drawer balance, low-stock alerts, recent invoices |
 | `/pos` | POS terminal | Product search, category filtering, barcode simulation, cart editing, IMEI selection, manager PIN gate, checkout |
 | `/inventory` | Inventory and serials | Product/stock view, low-stock filters, IMEI ledger, serial registration, warranty lookup |
-| `/repairs` | Repair laboratory | Intake, five-stage status flow, spare-part allocation, cost recalculation, diagnostic sticker preview |
+| `/repairs` | Repair laboratory | Intake, UI status workflow, spare-part allocation, cost recalculation, diagnostic sticker preview |
 | `/shifts` | Cashier shifts | Opening float, expected cash, cash/card totals, variance on close, shift history |
 | `/finance` | Treasury and expenses | Three treasuries, balances, internal transfers, expense logging, transaction ledger |
 | `/architecture` | Engineering page | Side-by-side explanation of the commercial system and the virtual twin |
@@ -71,7 +71,7 @@ All seeded IMEIs are synthetic. They are not valid commercial device identifiers
 1. Open `/repairs`.
 2. Create a repair ticket with customer, device, passcode/pattern, defect, estimate, labor, deposit, and expected date.
 3. The ticket enters the `received` stage.
-4. Advance it through `diagnosed`, `in_progress`, `ready_for_delivery`, and `delivered`, or cancel it.
+4. Advance it through `in_progress`, `ready_for_delivery`, and `delivered`, or cancel it. The `diagnosed` value exists in the type but has no current UI action.
 5. Allocate spare parts from inventory; branch stock is deducted and the repair total recalculates.
 6. Cancelling restores allocated parts.
 7. Open the sticker preview for a 40×25mm-style diagnostic label.
@@ -160,9 +160,19 @@ npm run test:e2e
 - E2E: 7 unique Playwright tests, executed on desktop and mobile projects (14 runs).
 - Journey 1 also checks all seven routes at 390, 768, 1024, and 1440 px for horizontal page overflow.
 
-`npm run lint` uses ESLint 9 with a flat config and passes in this release candidate.
+`npm run lint` uses ESLint 9 with a flat config and passes in the current release.
 
 ---
+
+## Related documentation
+
+- [Frontend Architecture](DEMO-ARCHITECTURE.md)
+- [Data Flow](DATA-FLOW.md)
+- [Engineering Decisions](ENGINEERING-DECISIONS.md)
+- [Development Guide](DEVELOPMENT-GUIDE.md)
+- [Feature Matrix](FEATURE-MATRIX.md)
+- [Security Overview](SECURITY-OVERVIEW.md)
+- [Screenshot Gallery](SCREENSHOT-GALLERY.md)
 
 ## Known Limitations
 
@@ -173,5 +183,5 @@ npm run test:e2e
 - No purchasing, sales-return, installment, payroll, backup, device-pairing, or licensing workflow is implemented in the demo.
 - No service worker/PWA offline installation.
 - `localStorage` is per browser and can be cleared externally.
-- `npm audit` reports one critical Next.js 14 package finding. The 33 advisories target server/dev/image/middleware/action paths absent from the static export.
+- `npm audit` reports one critical Next.js 14 package finding with 33 advisories. The affected server, middleware, image optimizer, and Server Action paths are absent from the static export, but the dependency remains a governance risk.
 - The demo is not the commercial product and does not include its source.

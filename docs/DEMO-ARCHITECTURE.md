@@ -1,215 +1,257 @@
-# Demo Architecture
+# Frontend Architecture
 
-## Scope
+This document describes the independent Next.js virtual twin in `demo/`. It does not describe the
+commercial Laravel application; that product is a separate system and its source is not part of this
+repository.
 
-This document describes the **Next.js virtual twin** in `demo/`. It does not describe the commercial Laravel application's internals. The commercial product is a separate system and its source is not part of this repository.
+## 1. Runtime architecture
 
-## Architectural Summary
-
-The demo is a **static, client-rendered Next.js application**. It has no backend, no API client, no database driver, and no server-side business logic at runtime.
+The demo is a static, client-rendered Next.js App Router application. It has no backend, API client,
+database driver, server action, middleware, or server-side business logic at runtime.
 
 ```mermaid
-flowchart TD
-    Browser[Browser] --> StaticHost[Static host / local static server]
-    StaticHost --> Export[Next.js static export in out/]
-    Export --> Shell[AppLayoutShell]
+flowchart TB
+    Browser[Browser] --> Host[Static host or local static server]
+    Host --> Export["Static export<br/>demo/out"]
+    Export --> Root["RootLayout<br/>lang=ar, dir=rtl<br/>StoreProvider"]
+    Root --> Shell[AppLayoutShell]
     Shell --> Banner[DemoBanner]
     Shell --> Header[Header]
     Shell --> Sidebar[Sidebar]
-    Shell --> Routes[App Router pages]
-
-    Routes --> Dashboard["/ — Dashboard"]
-    Routes --> POS["/pos — POS terminal"]
-    Routes --> Inventory["/inventory — Stock & IMEI"]
-    Routes --> Repairs["/repairs — Repair lab"]
-    Routes --> Shifts["/shifts — Cashier shifts"]
-    Routes --> Finance["/finance — Treasury"]
-    Routes --> Architecture["/architecture — Engineering"]
-
-    Dashboard --> Store[StoreProvider / useStore]
-    POS --> Store
-    Inventory --> Store
-    Repairs --> Store
-    Shifts --> Store
-    Finance --> Store
-
-    Store --> Seed[seedData.ts — synthetic fixtures]
-    Store --> LocalStorage[(localStorage: mobile_store_demo_v1)]
-    Store --> Derived[Derived cart, order, warranty and treasury values]
-
-    POS --> POSModals[Checkout / PIN / Scanner / Receipt]
-    Repairs --> RepairModals[New repair / Label]
+    Shell --> Main[Main content]
+    Main --> Routes["/ /pos /inventory /repairs<br/>/shifts /finance /architecture"]
+    Routes --> Store["StoreProvider<br/>useStore()"]
+    Store --> Seed["seedData.ts"]
+    Store <--> LS[("localStorage<br/>mobile_store_demo_v1")]
+    Routes --> Modals["POS and repair modals"]
 ```
 
-## App Router
+## 2. App Router structure
 
-The app uses the Next.js App Router under `demo/src/app/`:
+| Route | File | Responsibility |
+|---|---|---|
+| `/` | `src/app/page.tsx` | Dashboard KPIs, low-stock alerts, active shift, recent invoices, receipt preview |
+| `/pos` | `src/app/pos/page.tsx` | Catalogue, cart, IMEI selection, manager PIN, checkout, scanner and receipt modals |
+| `/inventory` | `src/app/inventory/page.tsx` | Product stock, IMEI ledger, serial registration, warranty lookup |
+| `/repairs` | `src/app/repairs/page.tsx` | Repair tickets, status actions, spare-part allocation, sticker preview |
+| `/shifts` | `src/app/shifts/page.tsx` | Open/close shift, expected cash, variance, shift history |
+| `/finance` | `src/app/finance/page.tsx` | Treasury balances, transfers, expenses, transaction ledger |
+| `/architecture` | `src/app/architecture/page.tsx` | Public engineering comparison and demo boundaries |
 
-| Path | File | Responsibility |
-| --- | --- | --- |
-| `/` | `src/app/page.tsx` | Dashboard and recent invoice/receipt preview |
-| `/pos` | `src/app/pos/page.tsx` | Catalogue, cart, checkout, scanner, PIN |
-| `/inventory` | `src/app/inventory/page.tsx` | Products, IMEI ledger, warranty lookup |
-| `/repairs` | `src/app/repairs/page.tsx` | Repair tickets and parts |
-| `/shifts` | `src/app/shifts/page.tsx` | Open/close shift and variance |
-| `/finance` | `src/app/finance/page.tsx` | Treasuries, transfers, expenses |
-| `/architecture` | `src/app/architecture/page.tsx` | Product vs demo engineering comparison |
+`src/app/layout.tsx` sets Arabic RTL, metadata, the local Cairo font, and wraps every route in
+`StoreProvider` and `AppLayoutShell`.
 
-`src/app/layout.tsx` sets `lang="ar"` and `dir="rtl"`, loads the local Cairo font, applies metadata, and wraps all routes in `StoreProvider` and `AppLayoutShell`.
+## 3. Component hierarchy
 
-## Component Hierarchy
+```mermaid
+flowchart TB
+    RootLayout --> StoreProvider
+    StoreProvider --> AppLayoutShell
+    AppLayoutShell --> DemoBanner
+    AppLayoutShell --> Header
+    AppLayoutShell --> Sidebar
+    AppLayoutShell --> Page["Route page"]
 
-```text
-RootLayout
-└── StoreProvider
-    └── AppLayoutShell
-        ├── DemoBanner
-        ├── Header
-        │   ├── Branch selector
-        │   ├── Role selector
-        │   ├── Active-shift link
-        │   └── Notifications
-        ├── Sidebar
-        └── page content
-            ├── POS page
-            │   ├── CheckoutModal
-            │   ├── ManagerPinModal
-            │   ├── BarcodeScannerModal
-            │   └── ThermalReceiptModal
-            ├── Inventory page
-            ├── Repairs page
-            │   ├── NewRepairModal
-            │   └── RepairLabelModal
-            ├── Shifts page
-            ├── Finance page
-            └── Architecture page
+    Page --> Dashboard
+    Page --> POS
+    Page --> Inventory
+    Page --> Repairs
+    Page --> Shifts
+    Page --> Finance
+    Page --> ArchitecturePage
+
+    POS --> CheckoutModal
+    POS --> ManagerPinModal
+    POS --> BarcodeScannerModal
+    POS --> ThermalReceiptModal
+
+    Repairs --> NewRepairModal
+    Repairs --> RepairLabelModal
+
+    Dashboard --> ThermalReceiptModal
+
+    Dashboard --> UI["UI primitives"]
+    POS --> UI
+    Inventory --> UI
+    Repairs --> UI
+    Shifts --> UI
+    Finance --> UI
 ```
 
-Shared atoms live in `src/components/ui/` (`Button`, `Card`, `Badge`, `Input`, `Modal`).
+Shared primitives live in `src/components/ui/`:
 
-## StoreProvider
+| Primitive | Responsibility |
+|---|---|
+| `Button` | Variants, sizes, loading spinner, focus ring, disabled state |
+| `Card` | Surface, header, title |
+| `Badge` | Status and tone variants |
+| `Input` | Label, helper text, error text, `aria-invalid`, `aria-describedby` |
+| `Modal` | Dialog semantics, Escape close, focus trap, scroll lock, focus return |
 
-`src/context/StoreContext.tsx` is the single state boundary for all pages. It exposes state and actions through `useStore()`.
+Feature components live in `src/components/pos/`, `src/components/repairs/`, and
+`src/components/shell/`.
+
+## 4. Domain modules
+
+| Module | Main state | Main actions |
+|---|---|---|
+| Shell | selected branch, role, audio, notifications | `setSelectedBranchId`, `setCurrentRole`, `setAudioEnabled`, `markNotificationRead` |
+| Cart / POS | cart lines, processed checkout keys, sales | `addToCart`, `updateCartQuantity`, `updateCartItemImei`, `applyCartItemDiscount`, `removeFromCart`, `clearCart`, `completeCheckout` |
+| Inventory | products, branch stock, IMEIs | `registerNewImei`, `checkWarranty` |
+| Repairs | repair orders, parts used | `createRepairTicket`, `updateRepairStatus`, `addSparePartToRepair` |
+| Shifts | shifts and cash totals | `openShift`, `closeShift` |
+| Finance | treasuries, transactions, expenses | `transferTreasuryFunds`, `logExpense` |
+| Audit | activity log, notifications | appended by the actions above |
+
+## 5. StoreProvider and state
+
+`src/context/StoreContext.tsx` is the single state boundary. It exposes `state`, derived values, and
+typed action functions through `useStore()`.
 
 ### State groups
 
-| Group | Examples |
-| --- | --- |
-| Shell | Selected branch, current role, audio preference, notifications |
-| Catalogue | Branches, categories, products, branch stock, IMEIs |
-| Transactions | Cart, sales, processed idempotency keys |
-| Repairs | Repair tickets, statuses, parts used |
-| Cash operations | Shifts, treasuries, treasury transactions, expenses |
-| People | Synthetic contacts/customers, suppliers, technician |
-| Audit | Activity log entries |
+| Group | Contents |
+|---|---|
+| Shell | `selectedBranchId`, `currentRole`, `audioEnabled`, notifications |
+| Catalogue | branches, categories, products, branch stock, IMEIs |
+| Transactions | cart, sales, `processedCheckoutKeys` |
+| Repairs | repair orders, statuses, parts used |
+| Cash operations | shifts, treasuries, treasury transactions, expenses |
+| People | synthetic contacts, suppliers, technician |
+| Audit | activity log entries |
 
-### Action flow
+### Derived values
+
+| Value | Calculation |
+|---|---|
+| `selectedBranch` | branch matching `selectedBranchId`, else first branch |
+| `activeShift` | first open shift for the selected branch |
+| `cartSubtotal` | Σ (`price × quantity − discount`) |
+| `cartItemsCount` | Σ cart quantities |
+
+Pages also derive dashboard, stock, warranty, repair, shift, and treasury views from the same state.
+There is no duplicate server or cache layer.
+
+### Action contract
+
+All mutations follow the same shape:
+
+1. Read the current state from the provider closure.
+2. Validate the request against stock, balances, status, or idempotency rules.
+3. Build a complete next `StoreState` snapshot.
+4. Call `persistState(next)`.
+5. Append activity/notification records where the workflow requires them.
+
+`persistState` updates React state and writes the snapshot to `localStorage` on a best-effort basis.
+There is no server transaction boundary.
+
+## 6. Persistence and hydration
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor User
-    participant Page as Route component
+    participant Mount as Client mount
     participant Store as StoreProvider
     participant LS as localStorage
-    participant View as Derived UI
+    participant UI as Route UI
 
-    User->>Page: Add / edit / checkout / close shift
-    Page->>Store: Call action (addToCart, completeCheckout, ...)
-    Store->>Store: Validate against current state
-    Store->>Store: Build next immutable state snapshot
-    Store->>LS: Persist snapshot (best effort)
-    Store-->>Page: New context value
-    Page-->>View: Re-render totals, stock, ledger, status
+    Mount->>Store: initial render with INITIAL_STATE
+    Store->>LS: read mobile_store_demo_v1
+    alt version matches
+        LS-->>Store: persisted snapshot
+        Store->>UI: re-render with stored state
+    else missing or incompatible
+        Store->>LS: write INITIAL_STATE
+        Store->>UI: keep seed state
+    end
+    UI->>Store: user action
+    Store->>Store: compute next snapshot
+    Store->>LS: write snapshot (best effort)
+    Store->>UI: re-render
 ```
 
-Key actions:
-
-- `addToCart`, `updateCartQuantity`, `updateCartItemImei`, `removeFromCart`, `clearCart`
-- `completeCheckout` — validates payment/stock, creates a sale, marks IMEIs sold, decrements stock, posts treasury transactions, updates shift totals, records the idempotency key
-- `createRepairTicket`, `updateRepairStatus`, `addSparePartToRepair` — repair lifecycle, stock restitution, cost recalculation
-- `openShift`, `closeShift` — cashier shift and variance
-- `transferTreasuryFunds`, `logExpense` — treasury ledger
-- `checkWarranty`, `registerNewImei` — serial/warranty operations
-- `resetDemoState` — restore seed snapshot
-
-The implementation is deliberately in-memory React state. There is no server-side transaction boundary, so these actions demonstrate workflow logic only.
-
-## Synthetic Seed Data
-
-`src/data/seedData.ts` provides deterministic fixtures:
-
-- two branches;
-- 22 products with serialized and bulk items;
-- synthetic IMEI records;
-- seeded sales, repair tickets, an open shift, treasuries, expenses, contacts, notifications, and activity entries.
-
-All names, phone numbers, identifiers, and amounts are fictional. No production records are included.
-
-## Persistence
-
 | Aspect | Implementation |
-| --- | --- |
-| Key | `mobile_store_demo_v1` |
-| Read | On client mount; version-checked |
-| Write | After each state mutation, best effort |
-| Failure mode | Falls back to in-memory state and logs a console warning |
-| Reset | Removes the key and restores seed state |
+|---|---|
+| Storage key | `mobile_store_demo_v1` |
+| Read | Once on client mount |
+| Version check | `state.version` must match the seed version |
+| Write | After every action, wrapped in `try/catch` |
+| Failure mode | Continues in memory; logs a console warning |
+| Reset | Removes the key and restores `INITIAL_STATE` |
 | Cross-tab sync | Not implemented |
 | Server sync | None |
 
-## Static Export
+`isHydrated` is exposed by the provider but pages do not gate rendering on it; the server-rendered
+markup and the first client render both use the seed state.
 
-`next.config.mjs` sets:
+## 7. Static export constraints
+
+`demo/next.config.mjs` sets:
 
 ```js
-output: 'export',
-images: { unoptimized: true },
-trailingSlash: true,
+output: 'export'
+images: { unoptimized: true }
+trailingSlash: true
 ```
 
-`npm run build` generates static HTML, JS, CSS, fonts, and public assets. There is no Node runtime in production.
+Consequences:
 
-Assets are root-relative (`/_next/...`). The export must be served at a domain root, or the Next config must be changed to use a base path before hosting under a subdirectory.
+- No API routes, middleware, Server Actions, rewrites, redirects, or runtime image optimization.
+- All seven routes are prerendered; unknown paths use the generated 404 page.
+- Exported HTML references root-relative `/_next/...` assets, so the site must be served at a domain
+  root unless `basePath`/`assetPrefix` are configured and the build regenerated.
+- Browser-only state and dialogs replace server workflows.
 
-## External Network Dependency Status
+## 8. Error, loading, and empty states
 
-The demo has **no runtime network dependency**:
+| Concern | Implementation |
+|---|---|
+| Invalid cart operations | Inline `alert()` messages for stock/IMEI conflicts; sound error buzz |
+| Checkout validation | Inline error inside `CheckoutModal`; submit button shows a spinner while processing |
+| Treasury validation | Thrown errors caught by the finance page and shown inline |
+| Manager PIN | Inline field error with demo PIN hint |
+| Empty lists | Explicit Arabic empty states on POS, repairs, shifts, and dashboard sections |
+| Route-level loading | None; pages are static and hydrate immediately |
+| Global error boundary | Not implemented |
+| 404 | Next.js generated static not-found page |
 
-- no `fetch`, XHR, WebSocket, analytics, payment, or API calls in `src/`;
-- fonts are local files under `public/fonts/`;
-- icons are bundled through Lucide React;
-- state is local;
-- printing uses the browser's print dialog.
+## 9. Localization and RTL
 
-Loading the static site itself still requires the host to serve its files. This is not a guarantee of offline installation; there is no service worker.
+- Arabic is the only UI language; there is no English switcher in this demo.
+- `<html lang="ar" dir="rtl">` is set in `src/app/layout.tsx`.
+- Layout, navigation, tables, and dialogs use RTL-first spacing and alignment.
+- The Cairo font is served locally from `public/fonts/`; no runtime font request.
+- English technical labels appear as secondary metadata, not as a separate locale.
 
-## Accessibility Notes
+## 10. Accessibility and responsive behavior
 
-- The root viewport permits normal browser zoom and pinch-to-zoom.
-- The shared `Modal` traps keyboard focus, closes on Escape, labels its title/description, locks background scroll, and restores focus to the triggering element.
-- Form inputs associate labels and error/helper text through generated IDs; errors use `role="alert"`.
-- Icon-only controls have accessible labels where reviewed.
-- Arabic RTL layout is the default.
-- The responsive guard checks all seven routes at 390, 768, 1024, and 1440 pixels for horizontal page overflow.
+- Modals use `role="dialog"`, `aria-modal`, labelled title/description, Escape close, focus trap,
+  background scroll lock, and focus restoration.
+- Inputs associate labels, helper text, and errors through generated IDs; errors use `role="alert"`.
+- Icon-only controls carry Arabic accessible names where reviewed.
+- Keyboard focus uses visible rings on interactive controls.
+- The responsive guard checks all seven routes at 390, 768, 1024, and 1440 px with zero horizontal
+  page overflow.
+- The mobile shell uses a slide-in sidebar with a backdrop and close control.
 
-## Responsive Fix
+## 11. Network and audio
 
-The original 390px layout overflowed by 108px because the header's branch/role/notification cluster could not fit beside the brand. The header now:
+- No `fetch`, XHR, WebSocket, analytics, payment, or API calls exist in `src/`.
+- Audio feedback is synthesized with the Web Audio API; there are no audio assets.
+- Printing uses the browser print dialog; no hardware integration.
+- Loading the static site still requires the host to serve its files; there is no service worker.
 
-- allows wrapping and an auto-height mobile row;
-- gives branch/role selects flexible mobile widths and full row width below the brand;
-- keeps the active-shift indicator on larger screens;
-- constrains the notification panel to the viewport.
+## 12. Validation
 
-The finance action row also wraps instead of clipping at 1024px. Desktop positioning is preserved at 1024 and 1440px.
+| Check | Result |
+|---|---|
+| TypeScript | Pass |
+| Unit tests | 20/20 |
+| Playwright | 14/14 (7 journeys × 2 viewports) |
+| Static export | 10 pages generated; all seven routes present |
+| Responsive | 7 routes × 4 widths; zero overflow |
+| Runtime | No console errors, failed responses, or missing Cairo font |
+| Dependency audit | 1 critical Next.js 14 package finding; 33 advisories |
 
-## Validation
-
-- `tsc --noEmit`: passed.
-- `npm test`: 20 passed.
-- `npm run test:e2e`: 14 passed (7 tests across 2 viewport projects).
-- Static export: 10/10 pages generated; `out/index.html` and all seven app routes present.
-- Browser check: no console errors, page errors, failed responses, or missing Cairo font at 390 and 1440px.
-- Dependency audit: one critical Next.js 14 package finding remains; all 33 advisories target functionality absent from the static export.
-- Overflow check: 7 routes × 4 viewports, zero horizontal page overflow.
+See [Data Flow](DATA-FLOW.md) for workflow-level transitions and
+[Engineering Decisions](ENGINEERING-DECISIONS.md) for the tradeoffs behind this structure.

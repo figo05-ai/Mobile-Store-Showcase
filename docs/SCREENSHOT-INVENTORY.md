@@ -1,5 +1,7 @@
 # Screenshot Inventory
 
+For captioned, grouped images, see the [Screenshot Gallery](SCREENSHOT-GALLERY.md).
+
 ## Organization
 
 | Directory | Contents | Interface |
