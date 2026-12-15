@@ -181,8 +181,12 @@ test.describe('Mobile Store — Interactive Demo End-to-End User Journeys', () =
   test('Journey 7: Architecture & Engineering Showcase', async ({ page }, testInfo) => {
     await page.goto('/architecture');
 
-    await expect(page.locator('text=هندسة النظام والتوثيق التقني')).toBeVisible();
-    await expect(page.locator('text=المقارنة المعمارية')).toBeVisible();
+    await expect(
+      page.getByRole('heading', { level: 1, name: /هندسة النظام وحدود المعرض/ })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('heading', { level: 2, name: 'المنتج التجاري مقابل هذا المعرض' })
+    ).toBeVisible();
 
     // Capture Architecture screenshot
     const viewportName = testInfo.project.name.includes('Mobile') ? 'mobile' : 'desktop';

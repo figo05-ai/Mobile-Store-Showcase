@@ -1,8 +1,8 @@
 # Frontend Architecture
 
 This document describes the independent Next.js virtual twin in `demo/`. It does not describe the
-commercial Laravel application; that product is a separate system and its source is not part of this
-repository.
+commercial desktop application; that product is a separate system and its source is not part of
+this repository.
 
 ## 1. Runtime architecture
 
@@ -96,7 +96,7 @@ Feature components live in `src/components/pos/`, `src/components/repairs/`, and
 | Module | Main state | Main actions |
 |---|---|---|
 | Shell | selected branch, role, audio, notifications | `setSelectedBranchId`, `setCurrentRole`, `setAudioEnabled`, `markNotificationRead` |
-| Cart / POS | cart lines, processed checkout keys, sales | `addToCart`, `updateCartQuantity`, `updateCartItemImei`, `applyCartItemDiscount`, `removeFromCart`, `clearCart`, `completeCheckout` |
+| Cart / POS | cart lines, processed checkout keys, sales | `addToCart`, `updateCartQuantity`, `updateCartItemImei`, `applyCartItemDiscount` (defined; no UI control), `removeFromCart`, `clearCart`, `completeCheckout` |
 | Inventory | products, branch stock, IMEIs | `registerNewImei`, `checkWarranty` |
 | Repairs | repair orders, parts used | `createRepairTicket`, `updateRepairStatus`, `addSparePartToRepair` |
 | Shifts | shifts and cash totals | `openShift`, `closeShift` |
@@ -144,6 +144,11 @@ All mutations follow the same shape:
 
 `persistState` updates React state and writes the snapshot to `localStorage` on a best-effort basis.
 There is no server transaction boundary.
+
+The checkout UI exposes trade-in credit only; invoice and line discounts are fixed at `0` in the
+current demo. Ledger entries for sales, repair deposits/collections, and shift opening use the
+main-branch drawer metadata even when another branch is selected; balances post to the selected
+branch's drawer.
 
 ## 6. Persistence and hydration
 
@@ -206,7 +211,7 @@ Consequences:
 
 | Concern | Implementation |
 |---|---|
-| Invalid cart operations | Inline `alert()` messages for stock/IMEI conflicts; sound error buzz |
+| Invalid cart operations | Browser `alert()` dialogs for stock/IMEI conflicts; sound error buzz |
 | Checkout validation | Inline error inside `CheckoutModal`; submit button shows a spinner while processing |
 | Treasury validation | Thrown errors caught by the finance page and shown inline |
 | Manager PIN | Inline field error with demo PIN hint |
@@ -246,9 +251,9 @@ Consequences:
 | Check | Result |
 |---|---|
 | TypeScript | Pass |
-| Unit tests | 20/20 |
+| Unit tests | 20/20 arithmetic and seed-invariant assertions (no provider actions) |
 | Playwright | 14/14 (7 journeys × 2 viewports) |
-| Static export | 10 pages generated; all seven routes present |
+| Static export | All seven application routes plus not-found output generated |
 | Responsive | 7 routes × 4 widths; zero overflow |
 | Runtime | No console errors, failed responses, or missing Cairo font |
 | Dependency audit | 1 critical Next.js 14 package finding; 33 advisories |

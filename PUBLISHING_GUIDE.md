@@ -33,7 +33,7 @@ The commercial Mobile Store POS application and its source are not included in t
 
 ### What is never included
 
-- Commercial Laravel source, migrations, models, services, or Filament resources.
+- Commercial source code, migrations, models, services, or internal resources.
 - Private production repository content.
 - `private_security/`, `MobileStore.zip`, `analysis_outputs/`, raw schema dictionaries, or internal
   audit tooling.
@@ -195,7 +195,7 @@ Also verify:
 - no `private_security/` or `MobileStore.zip`;
 - no internal audit or schema dumps;
 - no `node_modules`, `.next`, `out`, `test-results`, or coverage directories staged;
-- no commercial Laravel source;
+- no commercial source code;
 - no license keys or license-generation scripts;
 - no open-source license file was added to the repository without owner approval.
 

@@ -47,7 +47,7 @@ persistence, accessible dialogs, responsive layouts, and honest handling of simu
 | **Purpose** | Production retail POS/ERP for Windows retail deployments | Independent frontend demonstration |
 | **Source** | Not included | Next.js/React source in [`demo/`](demo/) |
 | **Data** | Real store data in a private deployment | 100% synthetic fixtures |
-| **Runtime** | Laravel/Filament/Livewire, MySQL, FrankenPHP, Windows services | Static files only; no server runtime |
+| **Runtime** | Private commercial desktop implementation (not included) | Static files only; no server runtime |
 | **Authentication** | Real users, roles, and permissions | Cashier/manager selector only; no auth |
 | **Status** | Separate company product; licensing is separate | Portfolio showcase; not a product replacement |
 
@@ -186,11 +186,14 @@ Fresh results from the current release:
 | `npm run typecheck` | Pass |
 | `npm test` | **20/20** unit tests |
 | `npm run test:e2e` | **14/14** runs — 7 journeys × desktop/mobile |
-| `npm run build` | Pass — **10 static pages** generated |
+| `npm run build` | Pass — all seven application routes generated |
 | Responsive guard | 7 routes × 390, 768, 1024, 1440 px — zero horizontal overflow |
 | Runtime check | No console errors, page errors, failed responses, or missing Cairo font at 390/1440 px |
 | Live routes | All seven routes return HTTP 200 |
 | `npm audit` | **Not clean** — 1 critical Next.js 14 package finding (33 advisories) |
+
+The unit suite asserts arithmetic formulas and seed invariants; it does not import or call
+`StoreProvider` actions. Provider behavior is exercised by the Playwright journeys.
 
 The audit finding is a real dependency-governance risk. The static export does not run the affected
 Next.js server, middleware, image optimizer, or Server Action paths, but the package should be
@@ -218,7 +221,13 @@ production credentials, customer records, installers, or private security report
 
 - No backend, multi-user synchronization, real authentication, or authorization.
 - Cashier/manager selection changes UI behavior and recorded names only.
-- Manager PIN (`1234` / `0000`) gates cart remove/clear; it does **not** gate invoice discounts.
+- Manager PIN (`1234` / `0000`) gates cart remove/clear only; invoice-level discounts are not
+  implemented in this demo.
+- Checkout supports trade-in credit; there is no invoice-discount or line-discount input.
+- Cancelling a repair restores the first recorded allocation per part; duplicate allocations of the
+  same part are a known limitation.
+- Sales, repair deposits/collections, and shift-opening ledger entries use the main-branch drawer
+  metadata even when another branch is selected; balances still post to the selected branch.
 - Receipt and repair-sticker QR/barcode graphics are visual simulations, not scannable encoders.
 - Printing uses the browser print dialog; no ESC/POS hardware is connected.
 - State is per browser/profile in `localStorage`; clearing storage resets the demo.

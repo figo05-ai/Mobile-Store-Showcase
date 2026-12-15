@@ -37,7 +37,7 @@ No real customer, employee, store, supplier, invoice, or production record is in
 - The cashier/manager selector changes UI behavior and recorded names only.
 - The manager PIN (`1234` or `0000`) gates cart remove/clear actions. It is a demo interaction, not a
   security control, and it does not protect the underlying state.
-- The manager PIN does **not** gate invoice discounts in the current demo.
+- The manager PIN does **not** gate any checkout field; invoice-level discounts are not implemented in the current demo.
 - No role enforcement exists in a server or data layer.
 
 Do not reuse this demo as a real POS, access-control system, or authorization boundary.

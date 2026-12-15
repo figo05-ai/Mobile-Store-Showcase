@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The interactive demo is a browser-based **virtual twin** of selected Mobile Store POS workflows. It uses 22 synthetic products, synthetic IMEIs, and local browser state. It exists so reviewers can inspect the retail experience without a Windows server, MySQL database, physical printer, or commercial source code.
+The interactive demo is a browser-based **virtual twin** of selected Mobile Store POS workflows. It uses 22 synthetic products, synthetic IMEIs, and local browser state. It exists so reviewers can inspect the retail experience without a Windows deployment, private database, physical printer, or commercial source code.
 
 It is:
 
@@ -13,7 +13,7 @@ It is:
 
 It is not:
 
-- the commercial Laravel application;
+- the commercial desktop application;
 - connected to a production environment;
 - a real payment, inventory, or authentication system;
 - a replacement for the licensed product.
@@ -48,7 +48,7 @@ Unknown app routes render the static 404 page.
 8. A thermal **preview** opens. It is styled like an 80mm receipt but is not sent to a printer.
 9. Inventory, shift totals, treasury transactions, and the recent-sales table update from the same client state.
 
-**Boundary:** the manager PIN does not gate invoice-level discounts in this demo. It only gates remove/clear actions.
+**Boundary:** the manager PIN only gates remove/clear actions. Invoice-level discounts are not implemented; checkout exposes trade-in credit only.
 
 ---
 
@@ -73,7 +73,7 @@ All seeded IMEIs are synthetic. They are not valid commercial device identifiers
 3. The ticket enters the `received` stage.
 4. Advance it through `in_progress`, `ready_for_delivery`, and `delivered`, or cancel it. The `diagnosed` value exists in the type but has no current UI action.
 5. Allocate spare parts from inventory; branch stock is deducted and the repair total recalculates.
-6. Cancelling restores allocated parts.
+6. Cancelling restores the first recorded allocation per part; duplicate allocations of the same part are a known limitation.
 7. Open the sticker preview for a 40×25mm-style diagnostic label.
 
 **Boundary:** the passcode/pattern field is synthetic intake data. The sticker barcode is a visual simulation, not a scannable Code 128 encoder.

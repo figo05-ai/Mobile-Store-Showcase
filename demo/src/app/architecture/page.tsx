@@ -3,23 +3,15 @@
 import React from 'react';
 import {
   Layers,
-  Server,
-  ShieldAlert,
-  Cpu,
-  Database,
-  Radio,
-  FileCode,
-  CheckCircle2,
-  HardDrive,
-  Workflow,
   Sparkles,
   Barcode,
   Split,
+  Workflow,
   Clock,
   Landmark,
+  ShieldAlert,
 } from 'lucide-react';
 import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
 
 export default function ArchitecturePage() {
   return (
@@ -28,224 +20,268 @@ export default function ArchitecturePage() {
       <div className="pb-4 border-b border-slate-800">
         <h1 className="text-3xl font-black text-white flex items-center gap-3">
           <Layers className="w-8 h-8 text-cyan-400" />
-          <span>هندسة النظام والتوثيق التقني (Architecture & Engineering)</span>
+          <span>هندسة النظام وحدود المعرض (Architecture &amp; Showcase Boundary)</span>
         </h1>
         <p className="text-sm text-slate-400 mt-2 leading-relaxed">
-          نظرة معمارية تفصيلية على بنية نظام <strong>Mobile Store POS/ERP</strong> الأصلي كمنظومة تشغيل محلية على خوادم Windows Server وكيف تمت محاكاته كـ Virtual Twin تفاعلي مستقل.
+          شرح لحدود هذا المعرض المستقل وبنية تطبيقه التفاعلي. المنتج الأصلي تطبيق نقاط بيع سطح مكتب
+          تجاري منفصل؛ لا يتضمن هذا المستودع شيفرته المصدرية ولا بنية نشره الداخلية.
         </p>
       </div>
 
-      {/* Comparison: Original Architecture vs Virtual Twin Demo */}
-      <Card className="border-cyan-900/50 bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/20 p-6 space-y-4">
+      {/* Comparison: Commercial Product vs Independent Showcase */}
+      <Card className="border-cyan-900/50 bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/20">
         <div className="flex items-center gap-2">
           <Sparkles className="w-5 h-5 text-cyan-400" />
           <h2 className="text-lg font-black text-white">
-            المقارنة المعمارية: المنظومة الأصلية مقابل المعرض التفاعلي
+            المنتج التجاري مقابل هذا المعرض
           </h2>
         </div>
+        <p className="mt-2 text-xs text-slate-400 leading-relaxed">
+          هذا المعرض مستقل تماماً. يوضح الجدول الفرق في النطاق والغرض، لا تفاصيل التنفيذ الداخلي
+          للمنتج التجاري.
+        </p>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto mt-4">
           <table className="w-full text-right text-xs">
             <thead>
               <tr className="border-b border-slate-800 text-slate-400 bg-slate-950/60">
-                <th className="p-3 font-semibold">البُعد الهندسي</th>
-                <th className="p-3 font-semibold text-amber-400">نظام Mobile Store الفعلي (Production)</th>
-                <th className="p-3 font-semibold text-cyan-400">المعرض التفاعلي (Portfolio Showcase)</th>
+                <th className="p-3 font-semibold">البُعد</th>
+                <th className="p-3 font-semibold text-amber-400">المنتج التجاري</th>
+                <th className="p-3 font-semibold text-cyan-400">هذا المعرض</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 font-mono">
+            <tbody className="divide-y divide-slate-800/60">
               <tr>
-                <td className="p-3 font-sans font-bold text-slate-300">بيئة التشغيل</td>
-                <td className="p-3 text-slate-200">On-Premise Windows 10/11 & Windows Server</td>
-                <td className="p-3 text-cyan-300">Vercel Edge / Static HTML & JS Export</td>
+                <td className="p-3 font-bold text-slate-300">نوع المنتج</td>
+                <td className="p-3 text-slate-200">تطبيق نقاط بيع وإدارة متاجر لسطح المكتب</td>
+                <td className="p-3 text-cyan-300">معرض ويب تفاعلي مستقل</td>
               </tr>
               <tr>
-                <td className="p-3 font-sans font-bold text-slate-300">محرك الواجهة (Frontend)</td>
-                <td className="p-3 text-slate-200">Laravel Blade + Livewire v3 + Filament v3 + Alpine.js</td>
-                <td className="p-3 text-cyan-300">Next.js 14 (App Router) + React 18 + Tailwind CSS</td>
+                <td className="p-3 font-bold text-slate-300">الكود المصدري</td>
+                <td className="p-3 text-slate-200">غير مضمّن في هذا المستودع</td>
+                <td className="p-3 text-cyan-300">Next.js / React داخل مجلد demo/</td>
               </tr>
               <tr>
-                <td className="p-3 font-sans font-bold text-slate-300">تطبيق سطح المكتب</td>
-                <td className="p-3 text-slate-200">Electron 31.0.0 Desktop Client + Windows DPAPI</td>
-                <td className="p-3 text-cyan-300">Responsive Web Twin (Desktop 1440px / Mobile 390px)</td>
+                <td className="p-3 font-bold text-slate-300">بيئة التشغيل</td>
+                <td className="p-3 text-slate-200">نشر سطح مكتب خاص بالمنتج التجاري</td>
+                <td className="p-3 text-cyan-300">ملفات ثابتة تعمل في المتصفح</td>
               </tr>
               <tr>
-                <td className="p-3 font-sans font-bold text-slate-300">خادم الويب والتطبيق</td>
-                <td className="p-3 text-slate-200">FrankenPHP (Go Caddy Engine + PHP 8.3 NTS)</td>
-                <td className="p-3 text-cyan-300">Client-Side SPA Architecture (Zero Backend Server)</td>
+                <td className="p-3 font-bold text-slate-300">البيانات</td>
+                <td className="p-3 text-slate-200">بيانات تشغيل خاصة، غير منشورة</td>
+                <td className="p-3 text-cyan-300">بيانات اصطناعية بالكامل</td>
               </tr>
               <tr>
-                <td className="p-3 font-sans font-bold text-slate-300">قاعدة البيانات</td>
-                <td className="p-3 text-slate-200">MySQL 8.0 Embedded Community (InnoDB ACID)</td>
-                <td className="p-3 text-cyan-300">Client-Side Shared State + LocalStorage Snapshot</td>
+                <td className="p-3 font-bold text-slate-300">الأجهزة الطرفية</td>
+                <td className="p-3 text-slate-200">تكاملات إنتاجية غير مضمّنة هنا</td>
+                <td className="p-3 text-cyan-300">معاينات طباعة وصوت داخل المتصفح</td>
               </tr>
               <tr>
-                <td className="p-3 font-sans font-bold text-slate-300">إدارة الخدمة بالنظام</td>
-                <td className="p-3 text-slate-200">WinSW v2.12.0 (Windows Service Wrapper)</td>
-                <td className="p-3 text-cyan-300">Stateless Serverless Static Delivery</td>
+                <td className="p-3 font-bold text-slate-300">المصادقة والصلاحيات</td>
+                <td className="p-3 text-slate-200">جزء من المنتج التجاري غير المضمّن</td>
+                <td className="p-3 text-cyan-300">محدد دور تجريبي فقط</td>
               </tr>
               <tr>
-                <td className="p-3 font-sans font-bold text-slate-300">تكامل الأجهزة الطرفية</td>
-                <td className="p-3 text-slate-200">Win32 Print Spooler / ESC/POS Hardware Drivers</td>
-                <td className="p-3 text-cyan-300">SVG/Canvas Virtual Receipt & Web Audio Laser Beep</td>
+                <td className="p-3 font-bold text-slate-300">الغرض</td>
+                <td className="p-3 text-slate-200">منتج تجاري مرخّص</td>
+                <td className="p-3 text-cyan-300">عرض أعمال وتقييم هندسي</td>
               </tr>
             </tbody>
           </table>
         </div>
+
+        <p className="mt-3 text-[11px] text-slate-400 leading-relaxed">
+          لا يحاول هذا المعرض إعادة بناء المنتج التجاري أو استنساخ بنيته الداخلية. التفاصيل
+          التشغيلية للمنتج الأصلي خارج نطاق النشر العام.
+        </p>
       </Card>
 
       {/* Highlight 1: Dual-Track Serialized IMEI Architecture */}
-      <Card className="border-slate-800 p-6 space-y-4">
-        <div className="flex items-center gap-2">
-          <Barcode className="w-5 h-5 text-amber-400" />
-          <h2 className="text-base font-bold text-white">
-            1. إدارة المخزون الثنائية وتتبع السيريال (Dual-Track IMEI Architecture)
-          </h2>
-        </div>
-        <p className="text-xs text-slate-300 leading-relaxed font-sans">
-          يفصل النظام المخزون بشكل صارم إلى مسارين مختلفين:
+      <Card>
+        <CardHeader>
+          <CardTitle>
+            <Barcode className="w-5 h-5 text-amber-400" />
+            <span>1. إدارة المخزون الثنائية وتتبع السيريال (Dual-Track IMEI)</span>
+          </CardTitle>
+        </CardHeader>
+        <p className="text-xs text-slate-300 leading-relaxed">
+          يفصل المعرض المخزون إلى مسارين داخل نفس الحالة المشتركة:
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-sans">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs mt-4">
           <div className="p-4 bg-slate-950 border border-amber-900/40 rounded-xl space-y-2">
             <span className="font-bold text-amber-400 block">
-              الأجهزة المتسلسلة (requires_imei = true):
+              الأجهزة المتسلسلة (requires_imei = true)
             </span>
             <p className="text-slate-400 leading-relaxed">
-              تتبع منفرد لكل هاتف ذكي أو جهاز لوحي برقم تسلسلي مكون من 15 رقماً. يبدأ من فاتورة الشراء مع المورد، مروراً بحجز السيريال داخل سلة الكاشير، وحتى توثيقه بالفاتورة وحساب تاريخ انتهاء الضمان آلياً (مدة الضمان بالشهور × 30 يوماً).
+              تتبع منفرد لكل هاتف أو جهاز لوحي برقم تسلسلي مكوّن من 15 رقماً. يُحجز السيريال داخل
+              السلة، ثم يُوثّق بالفاتورة، ويُحسب تاريخ انتهاء الضمان بإضافة عدد شهور الضمان إلى تاريخ
+              البيع.
             </p>
           </div>
           <div className="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-2">
             <span className="font-bold text-cyan-400 block">
-              الملحقات التراكمية (requires_imei = false):
+              الملحقات التراكمية (requires_imei = false)
             </span>
             <p className="text-slate-400 leading-relaxed">
-              إدارة كميات مجمعة للأصناف الاستهلاكية كالشواحن والكابلات وسماعات الأذن. يتم الخصم والإضافة بالكميات العددية عبر الفروع، مع تنبيهات لحظية فور هبوط الرصيد عن حد إعادة الطلب (Reorder Point).
+              إدارة كميات مجمعة للأصناف غير المتسلسلة. تُخصم الكميات من رصيد الفرع، ويظهر تنبيه
+              عندما يهبط الرصيد إلى حد إعادة الطلب أو أقل.
             </p>
           </div>
         </div>
       </Card>
 
-      {/* Highlight 2: Idempotent POS Checkout */}
-      <Card className="border-slate-800 p-6 space-y-4">
-        <div className="flex items-center gap-2">
-          <Split className="w-5 h-5 text-cyan-400" />
-          <h2 className="text-base font-bold text-white">
-            2. صمام الأمان وتفادي الازدواجية عند الدفع (Checkout Idempotency Pipeline)
-          </h2>
-        </div>
-        <p className="text-xs text-slate-300 leading-relaxed font-sans">
-          في بيئات البيع بالتجزئة السريعة، قد يضغط الكاشير مرتين متتاليتين على زر "تأكيد الدفع" تحت ضغط طوابير العملاء. لمنع إنشاء فاتورتين مكررتين أو خصم المخزون مرتين:
+      {/* Highlight 2: Checkout Idempotency */}
+      <Card>
+        <CardHeader>
+          <CardTitle>
+            <Split className="w-5 h-5 text-cyan-400" />
+            <span>2. منع ازدواجية الدفع (Checkout Idempotency)</span>
+          </CardTitle>
+        </CardHeader>
+        <p className="text-xs text-slate-300 leading-relaxed">
+          لمنع إنشاء فاتورتين أو خصم المخزون مرتين عند تكرار الضغط على زر الدفع:
         </p>
-        <div className="p-4 bg-slate-950 border border-slate-800 rounded-xl text-xs space-y-2 font-mono">
+        <div className="p-4 bg-slate-950 border border-slate-800 rounded-xl text-xs space-y-2 mt-3">
           <div className="text-slate-400">
-            1. يتم توليد مفتاح فريد RFC 4122 UUID (<span className="text-cyan-400">idempotency_key</span>) عند بدء عملية البيع.
+            1. تُولّد نافذة الدفع مفتاحاً بالصيغة{' '}
+            <code className="text-cyan-400 font-mono">{'idem-<random>-<timestamp>'}</code>{' '}
+            عند فتحها.
           </div>
           <div className="text-slate-400">
-            2. يتم التحقق من وجود المفتاح في جدول العمليات المعالجة قبل فتح المعاملة المالية.
+            2. يُخزَّن المفتاح في <span className="text-cyan-400 font-mono">processedCheckoutKeys</span>{' '}
+            داخل حالة المتصفح بعد نجاح العملية.
           </div>
           <div className="text-slate-400">
-            3. إذا أُعيد إرسال نفس الطلب، يتم رفضه فوراً مع الحفاظ على سلامة الرصيد المحاسبي والمخزني.
+            3. إعادة استخدام المفتاح نفسه تُرفض قبل إنشاء أي فاتورة أو تعديل للمخزون.
           </div>
         </div>
+        <p className="mt-3 text-[11px] text-slate-500 leading-relaxed">
+          هذا حارس على مستوى العميل داخل جلسة المتصفح، وليس ضماناً موزّعاً أو معاملة خادم.
+        </p>
       </Card>
 
-      {/* Highlight 3: 5-Stage Repair State Machine */}
-      <Card className="border-slate-800 p-6 space-y-4">
-        <div className="flex items-center gap-2">
-          <Workflow className="w-5 h-5 text-emerald-400" />
-          <h2 className="text-base font-bold text-white">
-            3. آلة الحالة التشخيصية لمختبر الصيانة (5-Stage Diagnostic Lifecycle)
-          </h2>
-        </div>
-        <p className="text-xs text-slate-300 leading-relaxed font-sans">
-          يرتبط مختبر الصيانة ارتباطاً وثيقاً مع الكاشير والمخزون وفق آلة حالة صارمة تمنع الانتقال غير المنطقي:
+      {/* Highlight 3: Repair Lifecycle */}
+      <Card>
+        <CardHeader>
+          <CardTitle>
+            <Workflow className="w-5 h-5 text-emerald-400" />
+            <span>3. دورة حياة أمر الصيانة (Repair Lifecycle)</span>
+          </CardTitle>
+        </CardHeader>
+        <p className="text-xs text-slate-300 leading-relaxed">
+          المسار المتاح في واجهة المعرض:
         </p>
-        <div className="p-4 bg-slate-950 border border-slate-800 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-center">
+        <div className="p-4 bg-slate-950 border border-slate-800 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-center mt-3">
           <span className="p-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-300">
-            1. الاستلام (عربون + ملصق REP)
+            1. الاستلام (received)
           </span>
           <span className="text-cyan-400">←</span>
           <span className="p-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-300">
-            2. الفحص المخبري
+            2. قيد الإصلاح (in_progress)
           </span>
           <span className="text-cyan-400">←</span>
           <span className="p-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-300">
-            3. صرف قطع الغيار
-          </span>
-          <span className="text-cyan-400">←</span>
-          <span className="p-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-300">
-            4. جاهز للتسليم
+            3. جاهز للتسليم (ready_for_delivery)
           </span>
           <span className="text-cyan-400">←</span>
           <span className="p-2 bg-emerald-950 border border-emerald-700 rounded-lg text-emerald-400">
-            5. التسليم والتحصيل
+            4. التسليم والتحصيل (delivered)
           </span>
         </div>
-        <p className="text-[11px] text-slate-400 font-sans">
-          * ميزة استرداد المخزون التلقائي (Automatic Stock Restitution): في حال إلغاء العميل لأمر الصيانة بعد تخصيص الشاشة أو البطارية، يقوم النظام تلقائياً بإعادة القطع إلى رصيد الفرع بدون تدخل يدوي.
+        <p className="mt-3 text-[11px] text-slate-400 leading-relaxed">
+          يمكن إلغاء الأمر قبل التسليم. القيمة <span className="font-mono">diagnosed</span> معرّفة
+          في نوع البيانات لكن لا توجد واجهة تنقل إليها. ترتيب الانتقالات تفرضه الواجهة، وليس مزوّد
+          الحالة.
+        </p>
+        <p className="mt-2 text-[11px] text-amber-400/90 leading-relaxed">
+          قيد معروف: عند الإلغاء يعيد المعرض أول تخصيص مسجّل لكل قطعة غيار؛ التخصيصات المتكررة لنفس
+          القطعة لا تُعاد بالكامل.
         </p>
       </Card>
 
-      {/* Highlight 4: Shifts & Cash Variance Audit */}
-      <Card className="border-slate-800 p-6 space-y-4">
-        <div className="flex items-center gap-2">
-          <Clock className="w-5 h-5 text-amber-400" />
-          <h2 className="text-base font-bold text-white">
-            4. رقابة عهدة الكاشير وتدقيق العجز والزيادة (Anti-Shrinkage Shift Audit)
-          </h2>
-        </div>
-        <p className="text-xs text-slate-300 leading-relaxed font-sans">
-          يعتمد النظام معادلة رياضية فورية تحسب الرصيد المتوقع بالدرج لحظة بلحظة:
+      {/* Highlight 4: Shifts & Cash Variance */}
+      <Card>
+        <CardHeader>
+          <CardTitle>
+            <Clock className="w-5 h-5 text-amber-400" />
+            <span>4. مطابقة الوردية والفرق النقدي (Shift Reconciliation)</span>
+          </CardTitle>
+        </CardHeader>
+        <p className="text-xs text-slate-300 leading-relaxed">
+          يعرض المعرض الرصيد المتوقع للدرج ويحسب الفارق أثناء إدخال العد الفعلي:
         </p>
-        <div className="p-4 bg-slate-950 border border-slate-800 rounded-xl text-center text-xs font-mono text-cyan-400 font-bold">
-          الرصيد المتوقع = عهدة الافتتاح + المبيعات النقدية + عربونات وتحصيلات الصيانة - المصروفات النثرية
+        <div className="p-4 bg-slate-950 border border-slate-800 rounded-xl text-center text-xs font-mono text-cyan-400 font-bold mt-3">
+          الرصيد المتوقع = عهدة الافتتاح + المبيعات النقدية + عربونات وتحصيلات الصيانة − المصروفات
         </div>
-        <p className="text-xs text-slate-400 leading-relaxed font-sans">
-          عند إغلاق الوردية، يُلزم الكاشير بإدخال العد الفعلي بدون إطلاعه المسبق على الفارق. يقارن النظام العد الفعلي بالمتوقع ويحدد الفارق بدقة: متطابق، عجز (Deficit)، أو زيادة (Surplus)، ويوثق ذلك في سجل التدقيق الأمني.
-        </p>
-      </Card>
-
-      {/* Highlight 5: Multi-Treasury Cash Consistency */}
-      <Card className="border-slate-800 p-6 space-y-4">
-        <div className="flex items-center gap-2">
-          <Landmark className="w-5 h-5 text-emerald-400" />
-          <h2 className="text-base font-bold text-white">
-            5. الاتساق المالي متعدد الصناديق (Multi-Treasury Balance Consistency)
-          </h2>
-        </div>
-        <p className="text-xs text-slate-300 leading-relaxed font-sans">
-          تدار السيولة عبر صناديق مستقلة (درج الكاشير، الخزينة المركزية، الحساب البنكي). تخضع التحويلات لنمط القيد المزدوج: خصم من جهة وإيداع في جهة أخرى داخل نفس المعاملة، مع منع سحب مبالغ تتجاوز الرصيد المتاح لمنع الأرصدة السالبة.
+        <p className="text-xs text-slate-400 leading-relaxed mt-3">
+          عند الإغلاق يُسجَّل الفارق: متطابق، عجز، أو زيادة. إغلاق الوردية يسجل النتيجة ولا ينقل
+          النقد بين الخزائن.
         </p>
       </Card>
 
-      {/* Production Deployment Architecture: WinSW + FrankenPHP + UDP LAN */}
-      <Card className="border-slate-800 p-6 space-y-4">
-        <div className="flex items-center gap-2">
-          <Server className="w-5 h-5 text-slate-300" />
-          <h2 className="text-base font-bold text-white">
-            6. بيئة تشغيل الخادم والشبكة المحلية في بيئة الإنتاج (Windows On-Premise Stack)
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-sans">
-          <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl space-y-1">
-            <span className="font-bold text-white block">WinSW Service Daemon</span>
-            <p className="text-slate-400 text-[11px] leading-relaxed">
-              تشغيل خادم FrankenPHP كخدمة خلفية على Windows بدون الحاجة لتسجيل دخول مستخدم، مع إعادة التشغيل التلقائي عند التعطل.
-            </p>
-          </div>
-          <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl space-y-1">
-            <span className="font-bold text-white block">UDP LAN Auto-Discovery</span>
-            <p className="text-slate-400 text-[11px] leading-relaxed">
-              بث رسائل دورية على منفذ UDP 45888 لاكتشاف الأجهزة الطرفية وماكينات الكاشير على الشبكة المحلية بدون إعداد IP يدوي.
-            </p>
-          </div>
-          <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl space-y-1">
-            <span className="font-bold text-white block">10-Phase Rollback Engine</span>
-            <p className="text-slate-400 text-[11px] leading-relaxed">
-              محرك ترقية واسترجاع آلي يأخذ لقطة كاملة لقاعدة بيانات MySQL قبل أي ترقية ويعيدها فوراً عند فشل أي خطوة.
-            </p>
-          </div>
-        </div>
+      {/* Highlight 5: Multi-Treasury Consistency */}
+      <Card>
+        <CardHeader>
+          <CardTitle>
+            <Landmark className="w-5 h-5 text-emerald-400" />
+            <span>5. الاتساق المالي متعدد الخزائن (Multi-Treasury)</span>
+          </CardTitle>
+        </CardHeader>
+        <p className="text-xs text-slate-300 leading-relaxed">
+          تُدار السيولة عبر خزائن مستقلة (درج الكاشير، الخزينة المركزية، الحساب البنكي). تخضع
+          التحويلات للتحقق من الرصيد، وتُنشئ قيدين متقابلين داخل نفس الحالة.
+        </p>
+      </Card>
+
+      {/* Known limitations / boundary */}
+      <Card className="border-amber-900/40 bg-amber-950/10">
+        <CardHeader>
+          <CardTitle className="text-amber-400">
+            <ShieldAlert className="w-5 h-5 text-amber-400" />
+            <span>حدود المعرض والقواعد المعروفة</span>
+          </CardTitle>
+        </CardHeader>
+        <ul className="space-y-2 text-xs text-slate-300 leading-relaxed">
+          <li className="flex items-start gap-2">
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-current" aria-hidden="true" />
+            <span className="min-w-0">
+              لا يوجد خادم أو API أو قاعدة بيانات أو مصادقة حقيقية؛ الحالة في localStorage فقط.
+            </span>
+          </li>
+          <li className="flex items-start gap-2">
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-current" aria-hidden="true" />
+            <span className="min-w-0">
+              الأسعار تعرض ضريبة مشمولة، لكن لا يوجد محرك ضريبة منفصل أو حقل خصم فاتورة.
+            </span>
+          </li>
+          <li className="flex items-start gap-2">
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-current" aria-hidden="true" />
+            <span className="min-w-0">
+              خصم جهاز المبادلة متاح في نافذة الدفع؛ لا يوجد خصم على مستوى بند السلة.
+            </span>
+          </li>
+          <li className="flex items-start gap-2">
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-current" aria-hidden="true" />
+            <span className="min-w-0">رمز المدير تجريبي ويقيّد حذف/تفريغ السلة فقط.</span>
+          </li>
+          <li className="flex items-start gap-2">
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-current" aria-hidden="true" />
+            <span className="min-w-0">
+              الطباعة والباركود وصوت الماسح محاكاة داخل المتصفح، وليست تكاملات أجهزة.
+            </span>
+          </li>
+          <li className="flex items-start gap-2">
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-current" aria-hidden="true" />
+            <span className="min-w-0">
+              قيود الخزينة الناتجة عن المبيعات وعربونات/تحصيلات الصيانة وافتتاح الوردية تستخدم بيانات
+              درج الفرع الرئيسي حتى عند اختيار فرع آخر؛ الأرصدة تُحدَّث للفرع المختار.
+            </span>
+          </li>
+          <li className="flex items-start gap-2">
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-current" aria-hidden="true" />
+            <span className="min-w-0">سجل التدقيق والبيانات كلها اصطناعية وقابلة للتعديل من المتصفح.</span>
+          </li>
+        </ul>
       </Card>
     </div>
   );

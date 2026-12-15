@@ -57,9 +57,9 @@ sequenceDiagram
 
 | Value | Formula / rule |
 |---|---|
-| Line subtotal | `price × quantity − discount` |
+| Line subtotal | `price × quantity − discount`; line `discount` is fixed at `0` in the current UI |
 | Cart subtotal | Σ line subtotals |
-| Net payable | `max(0, subtotal − invoiceDiscount − tradeInAmount)` |
+| Net payable | `max(0, subtotal − invoiceDiscount − tradeInAmount)`; `invoiceDiscount` is fixed at `0` in the current UI |
 | Change | `max(0, cashPaid − (netPayable − cardPaid))` |
 | Cash retained | `netPayable − cardPaid` |
 | Card retained | `cardPaid` |
@@ -71,6 +71,7 @@ sequenceDiagram
 - Bulk quantities cannot exceed branch stock.
 - Removing/clearing cart lines requires the manager PIN when the current role is `cashier`.
 - Checkout rejects an empty cart, an underpayment, or a duplicate idempotency key.
+- There is no invoice-discount or line-discount input; checkout exposes trade-in credit only.
 - The checkout modal generates `idem-<random>-<timestamp>` when it opens; processed keys are stored in
   `processedCheckoutKeys`.
 
@@ -82,7 +83,7 @@ sequenceDiagram
 | `products` | Sold quantities subtracted from the selected branch |
 | `imeis` | Selected serials become `sold`, with invoice, sale date, warranty end, customer name |
 | `treasuries` | Cash drawer receives cash retained; bank treasury receives card amount |
-| `treasuryTransactions` | Cash and/or card deposit entries |
+| `treasuryTransactions` | Cash and/or card deposit entries; metadata uses the main-branch drawer record even when another branch is selected |
 | `shifts` | Active shift cash/card totals and expected closing cash updated |
 | `processedCheckoutKeys` | Idempotency key appended |
 | `cart` | Cleared |
@@ -150,13 +151,15 @@ nor a filter pill for it. The reachable UI path is
 
 ### Cancellation
 
-Cancelling a non-cancelled ticket restores every allocated part to the branch stock. It does not
-reverse a deposit or create a refund entry.
+Cancelling a non-cancelled ticket restores the first recorded allocation per product to the branch
+stock. If the same part was allocated more than once, the later allocations are not restored — a
+known demo limitation. Cancellation does not reverse a deposit or create a refund entry.
 
 ### Delivery
 
 Delivering a ticket collects `max(0, final_cost − deposit_paid)` into the branch cash drawer, posts a
-repair collection transaction, and adds the amount to the active shift's `repair_collections_total`.
+repair collection transaction (using the main-branch drawer metadata), and adds the amount to the
+active shift's `repair_collections_total`.
 
 The provider accepts any `RepairStatus` passed directly to `updateRepairStatus`; transition ordering is
 enforced by the page UI, not by a server-side state machine.
@@ -196,8 +199,9 @@ sequenceDiagram
 | Positive variance | Cash surplus (`زيادة`) |
 
 Opening a shift **replaces** the branch drawer balance with the opening float rather than adding to it.
-Closing a shift records the variance but does not move cash or adjust the treasury balance. These are
-demo behaviors, not accounting controls.
+Its opening-float ledger entry uses the main-branch drawer metadata even when another branch is
+selected. Closing a shift records the variance but does not move cash or adjust the treasury balance.
+These are demo behaviors, not accounting controls.
 
 ## 6. Treasury and expenses
 
@@ -222,6 +226,8 @@ flowchart TD
 - Transfers create two ledger entries and update both treasury balances.
 - Expenses deduct the selected treasury and create an expense record.
 - A drawer expense during an open shift also updates the shift's `expenses_total` and expected cash.
+  If the selected treasury belongs to a different branch than the selected branch, the active shift
+  of the selected branch is still the one updated — a known demo limitation.
 - There are no accounting reports, bank reconciliation, or approval workflow.
 
 ## 7. Dashboard derivation
@@ -274,6 +280,11 @@ No KPI is stored separately, so a checkout immediately changes the dashboard.
 - `localStorage` is user-controlled and can be edited or cleared.
 - Duplicate IMEI registration is not prevented.
 - Cart contents are not reset when the branch selector changes.
+- Invoice and line discounts are fixed at `0`; checkout exposes trade-in credit only.
+- Sales, repair deposits/collections, and shift-opening ledger entries use the main-branch drawer
+  metadata even when another branch is selected; balances still post to the selected branch.
+- Duplicate part allocations are only partially restored on repair cancellation.
+- A sale completed without an open shift is attached to the seeded shift `shift-1042`.
 - The manager PIN is a client-side simulation and does not protect the data.
 - The repair status machine is UI-enforced, not provider-enforced.
 - No refunds, purchasing, transfers between branches, installments, payroll, or accounting reports.

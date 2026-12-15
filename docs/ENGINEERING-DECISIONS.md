@@ -16,7 +16,7 @@ server-enforced business rules.
 ## ADR-002 — Separate demo, not a copy of the commercial application
 
 **Decision:** implement an independent Next.js virtual twin under `demo/`; do not copy commercial
-Laravel/Filament source, database schema, or private assets.
+source, database schema, or private assets.
 
 **Why:** the commercial product is a separate licensed system. Copying it would expose proprietary
 code and couple the showcase to production infrastructure.
@@ -136,7 +136,9 @@ desktop and mobile, including a four-viewport overflow guard.
 **Why:** the highest-risk logic is arithmetic and state transitions, while the highest-risk UX is the
 multi-step checkout/repair flow. Testing both catches regressions without requiring a backend.
 
-**Tradeoff:** unit tests do not call every provider action, and there is no visual-regression suite.
+**Tradeoff:** the unit suite re-declares formulas and asserts seed invariants; it does not import or
+call `StoreProvider` actions. The Playwright journeys exercise the real provider and UI. There is no
+visual-regression suite.
 
 ## ADR-014 — Keep Next.js 14.2.24 pinned and disclose the audit finding
 

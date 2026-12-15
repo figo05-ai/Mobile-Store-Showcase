@@ -31,7 +31,7 @@ Captured at 1440×900 from the static export.
 
 | POS terminal | Checkout |
 | :---: | :---: |
-| <img src="../assets/screenshots/demo/desktop-02-pos-terminal.png" alt="POS terminal with product cards, cart, IMEI selector and checkout button" width="520" /> | <img src="../assets/screenshots/demo/desktop-03-checkout-modal.png" alt="Checkout modal with payment method, trade-in, discount and split payment fields" width="520" /> |
+| <img src="../assets/screenshots/demo/desktop-02-pos-terminal.png" alt="POS terminal with product cards, cart, IMEI selector and checkout button" width="520" /> | <img src="../assets/screenshots/demo/desktop-03-checkout-modal.png" alt="Checkout modal with payment method, trade-in and split payment fields" width="520" /> |
 | **Thermal receipt** | |
 | <img src="../assets/screenshots/demo/desktop-04-thermal-receipt.png" alt="Simulated 80mm thermal receipt preview with barcode-style graphic" width="520" /> | |
 

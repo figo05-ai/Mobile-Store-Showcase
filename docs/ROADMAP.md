@@ -12,8 +12,8 @@ Implemented and validated in the current release:
 - POS search, category filters, barcode simulation, cart editing, IMEI selection, manager PIN gate,
   cash/card/split checkout, and receipt preview;
 - inventory, IMEI registration, and warranty lookup;
-- repair intake, UI status transitions, spare-part allocation, cancellation restitution, delivery
-  collection, and sticker preview;
+- repair intake, UI status transitions, spare-part allocation, cancellation restitution (first
+  allocation per product), delivery collection, and sticker preview;
 - open/close cashier shifts with expected-cash and variance calculations;
 - three treasuries, internal transfers, expenses, and transaction ledger;
 - deterministic reset and `localStorage` persistence;
@@ -27,14 +27,16 @@ Implemented and validated in the current release:
 - Reset or reconcile the cart when the selected branch changes.
 - Enforce the repair state machine inside the provider, not only in the page UI.
 - Decide whether `diagnosed` should be a real transition or remove it from the model.
-- Add provider-level tests for actions that are currently covered only by E2E or not covered at all.
+- Restore every duplicate part allocation when a repair is cancelled.
+- Derive branch-specific drawer metadata for sales, repair collections, and shift-opening ledger
+  entries instead of using the main-branch record.
 - Add an error boundary and route-level fallback UI.
 
 ### Dependency and platform
 
 - Upgrade from Next.js 14.2.24 to a patched supported major, then re-run build, E2E, responsive, and
   static-export checks.
-- Add automated dependency review to CI.
+- Review dependency advisories before each release.
 - Add a documented `basePath` build if subpath hosting is required.
 
 ### Product depth

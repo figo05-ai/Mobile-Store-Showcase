@@ -25,7 +25,7 @@ export function ManagerPinModal({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Default demo supervisor PIN: 1234 (or any non-empty 4-digit code in demo mode)
+    // Demo supervisor PINs accepted by this simulation: 1234 or 0000
     if (pin.trim() === '1234' || pin.trim() === '0000') {
       soundEffects.playSuccessChime();
       setError('');
@@ -43,7 +43,7 @@ export function ManagerPinModal({
       isOpen={isOpen}
       onClose={onClose}
       title="موافقة المدير المشرف (Supervisor Approval)"
-      subtitle="محاكاة بوابة الأمان لمنع تواطؤ الكاشير وتعديل الأسعار"
+      subtitle="محاكاة بوابة أمان لإزالة الصنف أو تفريغ السلة"
       maxWidth="sm"
     >
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -53,7 +53,8 @@ export function ManagerPinModal({
             <span>الإجراء المطلوب: {actionTitle}</span>
           </div>
           <p className="text-[11px] text-slate-400 leading-relaxed">
-            وفقاً لسياسة النظام الموثقة، يتطلب حذف الصنف أو تعديل الخصم موافقة المشرف.
+            في هذا المعرض، يتطلب حذف الصنف أو تفريغ السلة موافقة المشرف. لا يتحكم هذا الإجراء في
+            خصومات الفاتورة.
             <strong className="text-amber-300 block mt-1">كود تجربة العرض: 1234</strong>
           </p>
         </div>

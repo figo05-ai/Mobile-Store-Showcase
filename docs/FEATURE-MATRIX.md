@@ -27,6 +27,7 @@ For engineering purposes, **Demonstrated = implemented**, **Partially demonstrat
 | Cash/card/split payment | **Demonstrated** | Checkout modal validates covered amount and calculates change |
 | Invoice creation | **Partially demonstrated** | Checkout creates an invoice number and receipt preview; no invoice-management screen |
 | VAT calculation | **Simulated** | Prices are displayed as VAT-inclusive; `tax_amount` is stored as `0` and no separate tax engine exists |
+| Invoice/line discount | **Not implemented** | No discount input in the current UI; checkout exposes trade-in credit only |
 | Sales returns | **Documented only** | Commercial product capability; absent from demo |
 | Refunds | **Not implemented** | Sale type has a `refunded` status but no refund workflow |
 | Payments via real gateway | **Not implemented** | No payment provider or network call |
@@ -53,7 +54,7 @@ For engineering purposes, **Demonstrated = implemented**, **Partially demonstrat
 | --- | --- | --- |
 | Repair intake | **Demonstrated** | New ticket form with synthetic customer/device data |
 | Repair status workflow | **Partially demonstrated** | UI path: received → in progress → ready for delivery → delivered, plus cancellation. `diagnosed` exists in the type but has no UI transition or filter |
-| Cancellation and parts restitution | **Demonstrated** | `updateRepairStatus` restores allocated stock |
+| Cancellation and parts restitution | **Partially demonstrated** | Restores the first recorded allocation per product; duplicate allocations of the same part are not fully restored |
 | Spare-part allocation | **Demonstrated** | Deducts stock and recalculates cost |
 | Diagnostic sticker | **Simulated** | Browser print preview; CSS barcode stripes |
 | Repair payments | **Partially demonstrated** | Deposit/collection fields affect cash state; no payment gateway |
@@ -102,7 +103,7 @@ For engineering purposes, **Demonstrated = implemented**, **Partially demonstrat
 | Commercial licensing | **Documented only** | Commercial capability; absent from demo |
 | Installments | **Documented only** | Commercial capability; absent from demo |
 | Payroll/HR | **Documented only** | Commercial capability; absent from demo |
-| Windows services / FrankenPHP | **Documented only** | Commercial runtime; demo is static |
+| Commercial runtime and deployment | **Documented only** | Private product internals; demo is static |
 | Hardware ESC/POS printing | **Simulated** | Browser print preview only |
 | QR/barcode generation | **Simulated** | Icons/CSS stripes; not scannable encoders |
 | Offline installation | **Not implemented** | No service worker; static files only |
@@ -113,7 +114,7 @@ For engineering purposes, **Demonstrated = implemented**, **Partially demonstrat
 
 | Area | Unit | E2E |
 | --- | --- | --- |
-| Cart/discount arithmetic | 3 tests | Checkout journey |
+| Cart/trade-in arithmetic | 3 tests | Checkout journey |
 | IMEI/stock guards | 3 tests | Warranty lookup journey |
 | Idempotency | 1 test | Checkout journey |
 | Split payment/change | 2 tests | Checkout journey |
@@ -124,7 +125,8 @@ For engineering purposes, **Demonstrated = implemented**, **Partially demonstrat
 | Reset integrity | 1 test | Not directly asserted in E2E |
 | Responsive overflow | — | Journey 1 checks 7 routes × 4 viewports |
 
-Unit tests exercise domain formulas and seed invariants; they do not call every `StoreProvider` action. The E2E suite is the primary integration check.
+The unit suite re-declares domain formulas and asserts seed invariants; it does not import or call
+`StoreProvider` actions. The E2E suite is the primary integration check.
 
 ---
 

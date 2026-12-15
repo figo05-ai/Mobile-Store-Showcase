@@ -24,7 +24,7 @@ public deployment, not copied from earlier reports.
 | Type check | `npm run typecheck` | Pass |
 | Unit tests | `npm test` | **20/20 passed** |
 | E2E | `npm run test:e2e` | **14/14 passed** (7 journeys × 2 projects) |
-| Build | `npm run build` | Pass — **10 static pages** |
+| Build | `npm run build` | Pass — all seven application routes plus not-found output |
 | Dependency audit | `npm audit` | **1 critical**, 33 advisories (Next.js 14.2.24) |
 
 ### Build output
@@ -43,6 +43,9 @@ Route (app)
 
 All seven application routes plus not-found/404 output are generated. The export is static; there is
 no server runtime.
+
+The 20 Vitest assertions re-declare arithmetic formulas and seed invariants; they do not import or
+call `StoreProvider` actions. The 14 Playwright runs exercise the real UI and provider behavior.
 
 ## E2E coverage
 

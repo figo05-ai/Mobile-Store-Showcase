@@ -10,7 +10,7 @@ This guide covers local setup, commands, validation, and troubleshooting for the
 | Node.js | 18.17+ (validated with 22.22.1) |
 | npm | 10+ (validated with 11.13.0) |
 | Browser | Current Chromium for Playwright checks |
-| OS | Any OS that can run Node.js; no Windows services or PHP required |
+| OS | Any OS that can run Node.js; no Windows services or commercial runtime required |
 
 The demo has no database, backend, environment secrets, or hardware dependencies.
 
@@ -82,9 +82,11 @@ cd demo
 npm test
 ```
 
-Vitest covers cart arithmetic, trade-in/discount clamping, stock and IMEI guards, idempotency, split
-payments and change, stock/IMEI sale transitions, repair costing and restitution, shift variance,
-treasury transfers, and reset integrity.
+Vitest asserts cart arithmetic, trade-in arithmetic, stock/IMEI guards, idempotency key handling,
+split payments and change, sale stock/IMEI transitions, repair costing and restitution, shift
+variance, treasury transfers, and reset integrity. These assertions re-declare the formulas and seed
+invariants; they do not import or call `StoreProvider` actions. Provider behavior is exercised by the
+Playwright journeys.
 
 ### End-to-end tests
 
@@ -128,9 +130,9 @@ Expected output:
 - not-found/404 output;
 - `out/_next/` assets and local Cairo fonts.
 
-The build must report ten generated static pages. The export is root-relative and must be served at a
-domain root unless `basePath` and `assetPrefix` are configured in `next.config.mjs` and the build is
-regenerated.
+The build must generate all seven application routes plus not-found output. The export is
+root-relative and must be served at a domain root unless `basePath` and `assetPrefix` are configured
+in `next.config.mjs` and the build is regenerated.
 
 ## 8. Browser verification checklist
 
